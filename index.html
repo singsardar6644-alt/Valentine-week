@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>My Princess</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+      <h1 class="title">My Princess</h1>
+      <p id="currentTime"></p>
+      <script src="script.js"></script>
+  </body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Mystery Week</title>
+    <style>
+        :root {
+            --glass: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.25);
+            --accent: #ff4d6d;
+            --bg: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: white;
+            transition: background 0.5s ease;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 20px;
+            width: 90%;
+            max-width: 800px;
+            padding-bottom: 50px;
+        }
+
+        /* The Mystery Box Style */
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            height: 160px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+            border-color: var(--accent);
+        }
+
+        .box-lid {
+            font-size: 3rem;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.3));
+        }
+
+        .lock-text {
+            font-size: 0.8rem;
+            margin-top: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+
+        /* Modal / Reveal Popup */
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(15px);
+        }
+
+        .modal-content {
+            background: white;
+            color: #333;
+            padding: 35px;
+            border-radius: 30px;
+            width: 85%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 0 40px var(--accent);
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-icon { font-size: 4rem; margin-bottom: 10px; }
+        .modal-title { color: var(--accent); font-size: 1.8rem; margin: 5px 0; }
+        .modal-quote { font-style: italic; color: #555; margin: 15px 0; line-height: 1.5; }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-yes { background: var(--accent); color: white; }
+        .btn-no { background: #eee; color: #777; }
+
+        .btn:hover { transform: scale(1.1); }
+
+        .heart-float {
+            position: fixed;
+            pointer-events: none;
+            z-index: 2000;
+            animation: floatUp 2s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            to { transform: translateY(-200px); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Love Mystery to my princess Box 🎁</h1>
+        <p>A secret for every day of Valentine week.</p>
+    </header>
+
+    <div class="grid" id="mainGrid">
+        </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-icon" id="mIcon">🎁</div>
+            <div class="modal-title" id="mTitle">Day Name</div>
+            <p class="modal-quote" id="mText">Sweet Line</p>
+            <div class="btn-group">
+                <button class="btn btn-yes" onclick="react('yes')">I Accept ❤️</button>
+                <button class="btn btn-no" onclick="react('no')">chal ja ray... 🥺</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const days = [
+            { name: "Rose Day My Sweety", icon: "🌹", text: "Like a rose, your presence adds color and fragrance to my life. Will you accept this virtual flower🌹?" },
+            { name: "Propose Day my Princess", icon: "💍", text: "I don't need a fancy ring to tell you that I want to walk this journey with you forever🌸." },
+            { name: "Chocolate Day My personal property", icon: "🍫", text: "You know that ke you are sweeter than any chocolate in the world. Life is better with you🌻!" },
+            { name: "Teddy Day To my chunumunuu", icon: "🧸", text: "A warm, fluffy teddy for me who gives the best comfort and sukun in the world that's you🌷." },
+            { name: "Promise Day My Budii", icon: "🤝", text: "I promise not nonl only this day but i actually promise ke i Will be your strength when you're weak and your smile when you're sad🌻🌷." },
+            { name: "Hug Day My love", icon: "🫂", text: "A hug is the shortest distance between two souls.But sar tum chaweriii nahii ho i hug to my pillow Consider this a big tight one huhuhu🥹!" },
+            { name: "Kiss Day my cudieeee", icon: "💋", text: "A kiss is a beautiful start to a lifelong story of love and trust but sar you are not hear to kiss me but i need kessi 🥺." },
+            { name: "Valentine Day My Wifey", icon: "❤️", text: "You are my today, my tomorrow, and my forever. Happy Valentine's Day My Princess!" }
+        ];
+
+        const grid = document.getElementById('mainGrid');
+        const modal = document.getElementById('modal');
+
+        // Create the boxes
+        days.forEach((day, index) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `<span class="box-lid">🎁</span><span class="lock-text">Day ${index + 7}</span>`;
+            card.onclick = () => showMessage(day);
+            grid.appendChild(card);
+        });
+
+        function showMessage(day) {
+            document.getElementById('mIcon').innerText = day.icon;
+            document.getElementById('mTitle').innerText = day.name;
+            document.getElementById('mText').innerText = day.text;
+            modal.style.display = 'flex';
+        }
+
+        function react(type) {
+            const text = document.getElementById('mText');
+            if(type === 'yes') {
+                text.innerHTML = "<strong>My heart my kidneys are so happy! Thank you for choosing Me Huhu🥺😭! ❤️✨</strong>";
+                createHearts();
+                setTimeout(() => modal.style.display = 'none', 2500);
+            } else {
+                text.innerHTML = "<strong>Oh... my heart just broke a little. 🥺 But I'll keep waiting for you.</strong>";
+                document.body.style.background = "#1a0b0b"; // Darker, sadder theme
+                setTimeout(() => modal.style.display = 'none', 3000);
+            }
+        }
+
+        function createHearts() {
+            for(let i=0; i<15; i++) {
+                const h = document.createElement('div');
+                h.className = 'heart-float';
+                h.innerText = '❤️';
+                h.style.left = Math.random() * 100 + 'vw';
+                h.style.top = Math.random() * 100 + 'vh';
+                h.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                document.body.appendChild(h);
+                setTimeout(() => h.remove(), 2000);
+            }
+        }
+    </script>
+</body>
+</html>
